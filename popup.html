@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scrappeler</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-title">
+          <svg
+            class="header-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+          <h1>Scrappeler</h1>
+        </div>
+        <span class="version">v1.0</span>
+      </header>
+
+      <!-- Table Selector -->
+      <section class="card">
+        <label class="label" for="tableSelect">Detected Data</label>
+        <div class="select-row">
+          <select id="tableSelect" class="select">
+            <option value="">Scanning page...</option>
+          </select>
+          <button id="refreshBtn" class="btn-icon" title="Re-scan page">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="16"
+              height="16"
+            >
+              <path d="M23 4v6h-6" />
+              <path d="M1 20v-6h6" />
+              <path
+                d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"
+              />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="card">
+        <div class="settings-grid">
+          <label class="toggle-label">
+            <input type="checkbox" id="infiniteScroll" />
+            <span class="toggle-slider"></span>
+            <span>Infinite Scroll</span>
+          </label>
+          <div class="delay-inputs">
+            <div class="delay-group">
+              <label class="label-sm" for="minDelay">Min delay (s)</label>
+              <input
+                type="number"
+                id="minDelay"
+                class="input-sm"
+                value="1"
+                min="0"
+                step="0.5"
+              />
+            </div>
+            <div class="delay-group">
+              <label class="label-sm" for="maxDelay">Max delay (s)</label>
+              <input
+                type="number"
+                id="maxDelay"
+                class="input-sm"
+                value="3"
+                min="0"
+                step="0.5"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crawl Control -->
+      <section class="card">
+        <button id="crawlBtn" class="btn-primary">
+          <svg
+            class="btn-icon-inline"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            width="16"
+            height="16"
+          >
+            <polygon points="5,3 19,12 5,21" />
+          </svg>
+          Start Crawling
+        </button>
+
+        <!-- Stats Panel -->
+        <div id="statsPanel" class="stats-panel hidden">
+          <div class="stat">
+            <span class="stat-value" id="pagesScraped">0</span>
+            <span class="stat-label">Pages</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="rowsCollected">0</span>
+            <span class="stat-label">Total Rows</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="rowsLastPage">0</span>
+            <span class="stat-label">Last Page</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="workingTime">00:00</span>
+            <span class="stat-label">Time</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Preview -->
+      <section class="card data-card">
+        <div class="data-header">
+          <span class="label">Preview</span>
+          <span id="rowCount" class="badge">0 rows</span>
+        </div>
+        <div class="table-container" id="tableContainer">
+          <p class="placeholder">No data detected yet</p>
+        </div>
+      </section>
+
+      <!-- Export Buttons -->
+      <section class="export-bar">
+        <button id="csvBtn" class="btn-export" disabled>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            width="14"
+            height="14"
+          >
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          CSV
+        </button>
+        <button id="xlsxBtn" class="btn-export" disabled>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            width="14"
+            height="14"
+          >
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          XLSX
+        </button>
+        <button id="copyBtn" class="btn-export" disabled>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            width="14"
+            height="14"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+          </svg>
+          COPY ALL
+        </button>
+      </section>
+    </div>
+
+    <script src="lib/xlsx.full.min.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
